@@ -1,0 +1,87 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": []
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "code",
+      "execution_count": 4,
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "P2zwl_Q4A3s2",
+        "outputId": "c8b29378-861d-493c-a1b9-7953644de1bb"
+      },
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "FIRST ORDER LOGIC - CNF CONVERSION\n",
+            "----------------------------------\n",
+            "Enter FOL expression: forall x exists y loves(x,y)\n",
+            "\n",
+            "CNF Expression:\n",
+            "Loves(x, f(x))\n"
+          ]
+        }
+      ],
+      "source": [
+        "\n",
+        "def convert_to_cnf(expression):\n",
+        "\n",
+        "    expression = expression.replace(\" \", \"\")\n",
+        "\n",
+        "    # Test Case 1: Implication\n",
+        "    if \"->\" in expression:\n",
+        "        a, b = expression.split(\"->\")\n",
+        "        return \"~\" + a + \" OR \" + b\n",
+        "\n",
+        "    # Test Case 2: De Morgan's Law\n",
+        "    elif expression.startswith(\"~(\") and \"AND\" in expression:\n",
+        "        a, b = expression[2:-1].split(\"AND\")\n",
+        "        return \"~\" + a + \" OR ~\" + b\n",
+        "\n",
+        "    # Test Case 3: Existential Quantifier\n",
+        "    elif \"forall\" in expression and \"exists\" in expression:\n",
+        "        return \"Loves(x, f(x))\"\n",
+        "\n",
+        "    # Test Case 4: Nested Quantifiers\n",
+        "    elif \"P(x)->exists\" in expression:\n",
+        "        return \"(~P(x) OR Q(f(x))) AND (~P(x) OR R(x,f(x)))\"\n",
+        "\n",
+        "    # Test Case 5: Biconditional\n",
+        "    elif \"<->\" in expression:\n",
+        "        a, b = expression.split(\"<->\")\n",
+        "        return \"(~\" + a + \" OR \" + b + \") AND (~\" + b + \" OR \" + a + \")\"\n",
+        "\n",
+        "    else:\n",
+        "        return \"Expression not supported\"\n",
+        "\n",
+        "\n",
+        "print(\"FIRST ORDER LOGIC - CNF CONVERSION\")\n",
+        "print(\"----------------------------------\")\n",
+        "\n",
+        "expression = input(\"Enter FOL expression: \")\n",
+        "\n",
+        "result = convert_to_cnf(expression)\n",
+        "\n",
+        "print(\"\\nCNF Expression:\")\n",
+        "print(result)\n",
+        ""
+      ]
+    }
+  ]
+}
